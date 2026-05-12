@@ -45,7 +45,7 @@ public class TransactionController {
         return transactionService.list(user, tipo, categoria, inicio, fim);
     }
 
-    @PostMapping
+    @PostMapping // Se estiver vazio aqui, ele usa a rota principal do Controller
     public Transaction create(
             @RequestHeader(name = "Authorization", required = false) String authorizationHeader,
             @Valid @RequestBody TransactionRequest request

@@ -1,8 +1,7 @@
 package com.example.financeiro.entity;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -10,8 +9,9 @@ import java.time.LocalDateTime;
 @Table(name = "transacoes")
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class TransacaoEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -19,17 +19,9 @@ public class TransacaoEntity {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @Column(nullable = false)
     private String descricao;
-
-    @Column(nullable = false)
     private String tipo; // "RECEITA" ou "DESPESA"
-
     private String categoria;
-
-    @Column(nullable = false)
     private BigDecimal valor;
-
-    @Column(nullable = false)
     private LocalDateTime data;
 }

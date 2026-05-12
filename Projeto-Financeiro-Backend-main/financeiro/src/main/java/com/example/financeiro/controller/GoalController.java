@@ -34,7 +34,7 @@ public class GoalController {
     @GetMapping
     public List<GoalResponse> list(@RequestHeader(name = "Authorization", required = false) String authorizationHeader) {
         User user = authService.authenticate(authorizationHeader);
-        return goalService.list(user);
+        return goalService.listGoals(user);
     }
 
     @PostMapping
@@ -43,7 +43,7 @@ public class GoalController {
             @Valid @RequestBody GoalRequest request
     ) {
         User user = authService.authenticate(authorizationHeader);
-        return goalService.create(user, request);
+        return goalService.createGoal(user, request);
     }
 
     @PutMapping("/{id}")

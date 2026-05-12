@@ -28,14 +28,15 @@ public class UsuarioEntity {
     @Column(unique = true)
     private String cpf;
 
-    private String theme;
+    // Campos de preferência com valores padrão para evitar nulos
+    private String theme = "light";
 
     @Column(name = "notifications_enabled")
-    private Boolean notificationsEnabled;
+    private Boolean notificationsEnabled = true;
 
     @Column(name = "compact_mode")
-    private Boolean compactMode;
+    private Boolean compactMode = false;
 
     @Column(name = "animations_enabled")
-    private Boolean animationsEnabled;
+    private Boolean animationsEnabled = true;
 }

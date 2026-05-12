@@ -1,15 +1,14 @@
 package com.example.financeiro.model;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public record Transaction(
         Long id,
         Long userId,
         String descricao,
-        TransactionType tipo,
+        String tipo,
         String categoria,
         BigDecimal valor,
-        LocalDate data
-) {
-}
+        LocalDateTime data
+) {}

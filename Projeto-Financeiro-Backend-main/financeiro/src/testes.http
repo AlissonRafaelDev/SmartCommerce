@@ -1,0 +1,156 @@
+### Criar um novo usuário (Register)
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "Alisson Silva",
+  "email": "alisson@teste.com",
+  "senha": "senha123"
+}
+
+### Realizar Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alisson@teste.com",
+  "senha": "senha123"
+}
+
+### Criar uma Transação de Receita
+POST http://localhost:8080/api/transacoes
+Content-Type: application/json
+Authorization: Bearer COLE_AQUI_O_TOKEN
+
+{
+  "descricao": "Venda de projeto Freelance",
+  "tipo": "RECEITA",
+  "categoria": "Trabalho",
+  "valor": 1200.00,
+  "data": "2024-05-12"
+}
+
+### Criar uma Transação de Despesa
+POST http://localhost:8080/api/transacoes
+Content-Type: application/json
+Authorization: Bearer cf267e9e-087e-45c8-b50c-b9b8687b1e4b
+
+{
+  "descricao": "Mensalidade da Academia",
+  "tipo": "DESPESA",
+  "categoria": "Saúde",
+  "valor": 100.00,
+  "data": "2024-05-12"
+}
+
+### Ver o Dashboard Atualizado
+GET http://localhost:8080/api/transacoes/dashboard?inicio=2024-01-01&fim=2026-12-31
+Authorization: Bearer 133ea2f2-9fd7-45aa-9821-39e132886ed2
+
+### Criar uma Transação de Receita
+POST http://localhost:8080/api/transacoes
+Content-Type: application/json
+Authorization: Bearer cf267e9e-087e-45c8-b50c-b9b8687b1e4b
+
+{
+  "descricao": "Salário Mensal",
+  "tipo": "RECEITA",
+  "categoria": "Trabalho",
+  "valor": 5000.00,
+  "data": "2024-05-12"
+}
+
+### Criar um Cofrinho (Meta)
+POST http://localhost:8080/api/metas
+Content-Type: application/json
+Authorization: Bearer cf267e9e-087e-45c8-b50c-b9b8687b1e4b
+
+{
+  "titulo": "Viagem para Fernando de Noronha",
+  "objetivo": "Economizar para as férias de verão",
+  "valorAlvo": 3000.00,
+  "valorGuardado": 0.00,
+  "prazo": "2026-12-20"
+}
+
+### 1. Depositar dinheiro (Usa @PatchMapping e espera JSON no Body)
+PATCH http://localhost:8080/api/metas/1/depositar
+Content-Type: application/json
+Authorization: Bearer cf267e9e-087e-45c8-b50c-b9b8687b1e4b
+
+{
+  "valor": 500.00
+}
+
+### 2. Retirar dinheiro (Usa @PatchMapping e espera JSON no Body)
+PATCH http://localhost:8080/api/metas/1/retirar
+Content-Type: application/json
+Authorization: Bearer cf267e9e-087e-45c8-b50c-b9b8687b1e4b
+
+{
+  "valor": 200.00
+}
+
+### 3. Deletar a meta (Usa @DeleteMapping e o ID na URL)
+DELETE http://localhost:8080/api/metas/1
+Authorization: Bearer cf267e9e-087e-45c8-b50c-b9b8687b1e4b
+
+### Cadastro completo
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "nome": "Alisson Silva",
+  "email": "alisson.dev@teste.com",
+  "senha": "senha123",
+  "cpf": "123.456.789-01",
+  "telefone": "83999999999"
+}
+
+### Receita de Maio
+POST http://localhost:8080/api/transacoes
+Content-Type: application/json
+Authorization: Bearer 133ea2f2-9fd7-45aa-9821-39e132886ed2
+
+{
+  "descricao": "Venda de Projeto",
+  "tipo": "RECEITA",
+  "categoria": "Freelance",
+  "valor": 3000.00,
+  "data": "2026-05-12"
+}
+
+### Receita de Abril (Retroativa)
+POST http://localhost:8080/api/transacoes
+Content-Type: application/json
+Authorization: Bearer 8fd40047-e1ce-4fa2-a607-37d8807d66ea
+
+{
+  "descricao": "Manutenção Março",
+  "tipo": "RECEITA",
+  "categoria": "Suporte",
+  "valor": 1200.00,
+  "data": "2026-04-15"
+}
+
+### Criar Transação de Receita (Agora vai dar 200 OK!)
+POST http://localhost:8080/api/transacoes
+Content-Type: application/json
+Authorization: Bearer 133ea2f2-9fd7-45aa-9821-39e132886ed2
+
+{
+  "descricao": "Freelance Dev",
+  "tipo": "RECEITA",
+  "categoria": "Trabalho",
+  "valor": 2500.00,
+  "data": "2026-05-12"
+}
+
+### Login para renovar o Token
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alisson.dev@teste.com",
+  "senha": "senha123"
+}
