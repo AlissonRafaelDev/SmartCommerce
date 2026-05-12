@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Primary
 public class TransacaoRepositoryPlaceholder implements TransacaoRepository {
     @Override
     public List<Transaction> findByUserId(Long userId) {

@@ -9,7 +9,6 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 @Component
-@Primary
 public class CofrinhoRepositoryPlaceholder implements CofrinhoRepository {
     @Override
     public List<FinancialGoal> findByUserId(Long userId) {

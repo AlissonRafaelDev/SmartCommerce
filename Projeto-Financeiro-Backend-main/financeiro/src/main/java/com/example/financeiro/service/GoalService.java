@@ -14,7 +14,6 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -27,24 +26,23 @@ public class GoalService {
         this.transacaoRepository = transacaoRepository;
     }
 
-    public List<GoalResponse> list(User user) {
+    public List<GoalResponse> listGoals(User user) {
         return cofrinhoRepository.findByUserId(user.id()).stream()
-                .sorted(Comparator.comparing(FinancialGoal::prazo))
                 .map(this::toResponse)
                 .toList();
     }
 
-    public GoalResponse create(User user, GoalRequest request) {
-        FinancialGoal created = cofrinhoRepository.create(new FinancialGoal(
+    public GoalResponse createGoal(User user, GoalRequest request) {
+        FinancialGoal goal = new FinancialGoal(
                 null,
                 user.id(),
                 request.titulo().trim(),
                 request.objetivo().trim(),
                 request.valorAlvo(),
-                request.valorGuardado(),
+                request.valorGuardado() != null ? request.valorGuardado() : BigDecimal.ZERO,
                 request.prazo()
-        ));
-        return toResponse(created);
+        );
+        return toResponse(cofrinhoRepository.create(goal));
     }
 
     public GoalResponse update(User user, Long id, GoalRequest request) {
@@ -106,7 +104,7 @@ public class GoalService {
         BigDecimal valorMensalSugerido = monthlyRequired(valorRestante, goal.prazo());
         double percentual = valorAlvo.compareTo(BigDecimal.ZERO) > 0
                 ? valorGuardado.divide(valorAlvo, 4, RoundingMode.HALF_UP)
-                    .multiply(BigDecimal.valueOf(100)).doubleValue()
+                  .multiply(BigDecimal.valueOf(100)).doubleValue()
                 : 0;
 
         return new GoalResponse(
@@ -138,10 +136,11 @@ public class GoalService {
 
     public BigDecimal availableBalance(User user) {
         BigDecimal totalTransactions = transacaoRepository.findByUserId(user.id()).stream()
-                .map(transaction -> transaction.tipo().name().equals("RECEITA")
+                .map(transaction -> "RECEITA".equals(transaction.tipo())
                         ? transaction.valor()
                         : transaction.valor().negate())
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+
         return totalTransactions.subtract(totalGuardado(user));
     }
 

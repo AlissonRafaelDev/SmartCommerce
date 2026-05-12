@@ -7,7 +7,6 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component
-@Primary
 public class UsuarioRepositoryPlaceholder implements UsuarioRepository {
     @Override
     public User findByEmail(String email) {
